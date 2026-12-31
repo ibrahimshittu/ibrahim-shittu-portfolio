@@ -13,7 +13,7 @@ export const experience: WorkEntry[] = [
     period: "2025 — Now",
     location: "San Francisco",
     summary:
-      "Building the AI compliance layer for capital markets — multi-agent systems over millions of SEC filings that validate filings, benchmark disclosures, and run filing prep with humans in the loop.",
+      "Building the AI compliance layer for capital markets — multi-agent systems over millions of SEC EDGAR and HKEXnews filings that validate filings, benchmark disclosures, and run filing prep with humans in the loop.",
   },
   {
     company: "Fabrio",

@@ -2,7 +2,12 @@ import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getProjectBySlug, getAllProjects } from "@/lib/projects";
+import {
+  getProjectBySlug,
+  getAllProjects,
+  parseDescriptionLinks,
+  plainDescription,
+} from "@/lib/projects";
 import { siteConfig, generateMetaDescription, toISO } from "@/lib/seo";
 import { formatDate } from "@/lib/blog-utils";
 import { StructuredData } from "@/components/StructuredData";
@@ -33,7 +38,10 @@ export async function generateMetadata({
     };
   }
 
-  const description = generateMetaDescription(project.description, 160);
+  const description = generateMetaDescription(
+    plainDescription(project.description),
+    160
+  );
   const isoDate = toISO(project.date);
 
   return {
@@ -103,7 +111,7 @@ export default function ProjectPage({
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.title,
-    description: project.description,
+    description: plainDescription(project.description),
     author: {
       "@type": "Person",
       name: siteConfig.author.name,
@@ -216,7 +224,22 @@ export default function ProjectPage({
 
         <div className="article pt-9">
           {paragraphs.map((para, i) => (
-            <p key={i}>{para}</p>
+            <p key={i}>
+              {parseDescriptionLinks(para).map((part, j) =>
+                typeof part === "string" ? (
+                  part
+                ) : (
+                  <a
+                    key={j}
+                    href={part.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {part.text}
+                  </a>
+                )
+              )}
+            </p>
           ))}
         </div>
 

@@ -33,6 +33,29 @@ export interface Project {
   featured?: boolean;
 }
 
+// Descriptions may contain markdown links: [text](https://url).
+const DESCRIPTION_LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+
+export function plainDescription(description: string): string {
+  return description.replace(DESCRIPTION_LINK, "$1");
+}
+
+export type DescriptionPart = string | { text: string; href: string };
+
+export function parseDescriptionLinks(text: string): DescriptionPart[] {
+  const parts: DescriptionPart[] = [];
+  let last = 0;
+  const pattern = new RegExp(DESCRIPTION_LINK.source, "g");
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    parts.push({ text: match[1], href: match[2] });
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
 const projectData: Project[] = [
   {
     slug: "tunnel-ai",
@@ -83,14 +106,14 @@ Built with Python, LangGraph, Playwright, Browserbase, and Stagehand (browser au
     blurb:
       "AI compliance layer between regulated companies and their regulators — validates filings, benchmarks disclosures against peers, and runs end-to-end filing prep with humans in the loop.",
     detail:
-      "Multi-agent orchestration with LangGraph and Pydantic AI, grounded in millions of SEC filings. Ships as a Word add-in and Outlook plugin, SOC 2 Type II.",
+      "Multi-agent orchestration with LangGraph and Pydantic AI, grounded in millions of filings from SEC EDGAR and HKEXnews. Ships as a Word add-in and Outlook plugin, SOC 2 Type II.",
     excerpt:
       "Gusto-for-compliance: an AI compliance layer that sits between regulated companies and their regulators — validating filings, benchmarking disclosures against peers, and running end-to-end filing prep with humans in the loop.",
-    description: `Finiti is the AI compliance layer between regulated companies and their regulators. Gusto gave small companies the payroll infrastructure only enterprises could afford — Finiti is doing the same for compliance. Lean teams get Fortune-500 compliance infrastructure at a fraction of the cost: we validate filings, benchmark disclosures against peer practice, and handle end-to-end filing prep with humans in the loop.
+    description: `[Finiti](https://finiti.legal) is the AI compliance layer between regulated companies and their regulators. Gusto gave small companies the payroll infrastructure only enterprises could afford — Finiti is doing the same for compliance. Lean teams get Fortune-500 compliance infrastructure at a fraction of the cost: we validate filings, benchmark disclosures against peer practice, and handle end-to-end filing preparation with humans in the loop.
 
 We start with micro-to-mid-cap public companies, dual-listed companies, and the capital-markets law firms that advise them — filers across Nasdaq, HKEX, ASX, and LSE. The product drafts and reviews 10-K, 10-Q, 8-K, 20-F, and DEF 14A filings (plus international equivalents), checks them against Reg S-K and recurring SEC staff comment themes, and surfaces gaps against peer disclosures as actionable edits rather than generic advice.
 
-Under the hood, Finiti is a multi-agent orchestration — LangGraph coordinating specialised agents (planning, retrieval, drafting, benchmarking, review, self-healing), with Pydantic AI enforcing typed tool contracts so every step is structured, auditable, and evaluable. Retrieval is grounded in millions of SEC filings plus the company's own history and peer set, so every claim is traceable to a specific paragraph of a specific document — surfaced as inline citations the reviewer can verify in one click.
+Under the hood, Finiti is a multi-agent orchestration — durable workflows coordinating specialised planning, retrieval, drafting, benchmarking, review, and self-healing agents, with Pydantic AI enforcing typed tool contracts so every step is structured, auditable, and evaluable. Retrieval is grounded in millions of filings from SEC EDGAR and HKEXnews, plus the company's own history and peer set, so every claim is traceable to a specific paragraph of a specific document — surfaced as inline citations the reviewer can verify in one click.
 
 The system ships where the work already happens: a Word add-in and Outlook plugin let attorneys accept, reject, or modify proposed edits as tracked changes. SOC 2 Type II, full audit logging, per-tenant isolation, and eval suites driven by real redacted matters gate every prompt and retrieval change before release.`,
     technologies: [
@@ -99,7 +122,8 @@ The system ships where the work already happens: a Word add-in and Outlook plugi
       "Pydantic AI",
       "TypeScript",
       "Azure",
-      "SEC Corpus",
+      "SEC EDGAR",
+      "HKEXnews",
       "Microsoft Graph",
       "SOC 2",
     ],
@@ -109,8 +133,8 @@ The system ships where the work already happens: a Word add-in and Outlook plugi
     link: "https://finiti.legal",
     gallery: [
       {
-        url: "/media/finiti-demo.mp4",
-        poster: "/media/finiti-demo.jpg",
+        url: "https://res.cloudinary.com/ibrahimshittu/video/upload/v1798710816/ibrahim-shittu-portfolio/project/finn-demo-1.5x_banbv6.mp4",
+        poster: "https://res.cloudinary.com/ibrahimshittu/video/upload/v1798710816/ibrahim-shittu-portfolio/project/finn-demo-1.5x_banbv6.jpg",
         caption:
           "Product demo: research, verification, form checks, markup, and export",
       },

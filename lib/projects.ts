@@ -11,6 +11,27 @@ export interface ProjectMedia {
   poster?: string;
 }
 
+export interface CaseStudyImage {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
+export interface CaseStudySection {
+  heading: string;
+  body: string[];
+  list?: string[];
+  closing?: string[];
+  images?: CaseStudyImage[];
+}
+
+export interface CaseStudy {
+  label: string;
+  sections: CaseStudySection[];
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -30,6 +51,7 @@ export interface Project {
   github?: string;
   image?: string;
   gallery?: ProjectMedia[];
+  caseStudy?: CaseStudy;
   featured?: boolean;
 }
 
@@ -275,24 +297,142 @@ The project originated from a community-driven initiative and has evolved into a
     tag: "Fintech",
     role: "Lead Software Engineer · Thrive Agric",
     status: "Shipped",
-    date: "2022-06-01",
+    date: "2023-06-01",
     blurb:
       "Bank for the underbanked. iOS, Android, and an admin console, shipped as a lean team of four.",
     detail:
       "One React Native codebase served iOS and Android; the admin tool ran the same design system on web. Reached 73k customers inside a year.",
     excerpt:
       "Bank for the underbanked. iOS, Android, and an admin console, shipped as a lean team of four.",
-    description: `Crust Microfinance Bank is the consumer-facing product I led frontend for at Thrive Agric (YC W19). It's a full-stack mobile bank aimed at the underbanked in Nigeria, with iOS and Android apps plus an internal admin console used by the bank's operations team.
+    description: `Crust is a microfinance bank from Thrive Agric (YC W19), built for Africans the big banks serve poorly. I led engineering across its three surfaces: the iOS app, the Android app, and the admin console the bank's operations team works in every day.
 
-One React Native codebase powered both mobile apps; the admin tool ran the same design system and primitives on web. That shared foundation meant a four-person team could ship and maintain three surfaces — iOS, Android, and admin — without constant duplication.
+Building a bank is different from building most apps, because every screen ends in someone's money. Onboarding has to establish who a person is before they can hold an account. A payment has to finish in a state the customer and the ledger agree on. Cards have to be issued, and every transaction reconciled, so the bank's books match what actually happened.
 
-On the product side, the work spanned onboarding flows, KYC, payments, card issuance, and transaction reconciliation. On the engineering side, it was about keeping the mobile apps responsive on the low-end Android devices most customers used, handling spotty connectivity gracefully, and making the admin tool genuinely usable for non-technical bank operators.
+The mobile apps are built in React Native and the admin console on the web, all on one design system. Most of the hard work went into the conditions our customers actually lived with: low-end Android phones, connections that drop mid-transaction, and bank operators who needed an admin tool they could use without being technical.
 
-Inside a year, the platform reached 73,000+ customers and moved over $1M in transaction volume, while staying within the ops capacity of a small team.`,
+In its first year the platform reached more than 73,000 customers and moved millions of dollars in transactions.`,
     technologies: ["React Native", "TypeScript", "Node", "Postgres", "AWS"],
-    metric: "$1M+ transactions",
+    metric: "Millions in transactions",
     impact:
-      "73,000+ customers and $1M+ in transaction volume in the first year, on a four-person engineering team.",
+      "73,000+ customers and millions of dollars in transaction volume in the first year, on a four-person engineering team.",
+    caseStudy: {
+      label: "Case study · Crust Personal · 2023 to 2024",
+      sections: [
+        {
+          heading: "The brief",
+          body: [
+            "Crust Personal is the consumer app that followed Crust Business. The business app kept adding users, but the money those users left with the bank for the long term was not keeping pace.",
+            "The gap was trust, and it was specific to saving. Digital banks like OPay, PalmPay, and Moniepoint had made transfers, payments, and POS fast, and customers happily moved money through them. But a transfer is over in seconds. Savings sit for months, and people wanted to be sure the bank, and their money, would still be there when they came back for it. With no branch to walk into, that confidence had to be earned inside the app.",
+            "So the question we set ourselves was this: how do we build a personal banking experience people trust enough to keep their money in? Our answer was to put everyday spending and structured saving in the same app, so the place people already transact becomes the place they save.",
+            "I led engineering on the build. [James Nwankwo](https://www.linkedin.com/in/jameschinenyenwankwo/) led product design, and the visuals below come from his design case study.",
+          ],
+          images: [
+            {
+              src: "/media/crust/hero.jpg",
+              alt: "Four Crust Personal screens: two sign-up screens, the Spend account, and the Save account",
+              caption: "Sign-up, the Spend account, and the Save account",
+              width: 920,
+              height: 505,
+            },
+          ],
+        },
+        {
+          heading: "What the research said",
+          body: [
+            "Before any screens were drawn, the team ran a discovery workshop with colleagues from banking, compliance, finance, product, and marketing, and separated what we knew from what we only assumed. Desk research, three rounds of surveys, user interviews, and an analysis of app-store reviews for the largest competing apps then tested those assumptions.",
+          ],
+          list: [
+            "People wanted fewer apps. About 85% of respondents said their banking apps were missing features they cared about, and that they were tired of switching apps for closely related tasks.",
+            "Banking apps were for moving money, not keeping it. 98% used theirs to send or receive money and 95% to pay bills or buy airtime and data. Only 32% used it to save.",
+            "Reputation carried more weight than security. Asked what matters when choosing an app, 72% picked recommendations and 70% the bank behind it, against 48% for security.",
+            "Reviews showed where existing apps lose people. Users praised fast transfers and biometric login, and complained about slow access to fixed savings, transfer fees, and slow support.",
+          ],
+          closing: [
+            "The findings pointed the same way: one app that handles daily spending well enough to earn a place on the home screen, and makes saving feel safe enough to leave money in.",
+          ],
+        },
+        {
+          heading: "What we built",
+          body: [
+            "The app is organised around two tabs, Spend and Save, with a profile area for account settings.",
+          ],
+          list: [
+            "Spend: fund the account, transfer to and from 70+ financial institutions, buy airtime and data, pay for electricity and cable TV, share receipts, and generate account statements.",
+            "Save: a savings account, GoalSaver (enter a target and a timeline and get a recommended plan), FlexSave (automatically set aside a percentage of every credit), fixed deposits, and emergency funds.",
+            "Account: biometric login and transaction approval, tiered account upgrades with document upload, and the live verification check the Central Bank of Nigeria requires.",
+          ],
+          closing: [
+            "Saving is where trust mattered most, so the savings feature does not open with a form. It opens with four promises: a solid saving habit, safe savings with easy withdrawals, a community of savers, and progress you can track. Each one comes with how it will be kept.",
+          ],
+          images: [
+            {
+              src: "/media/crust/savings-promises.jpg",
+              alt: "Five pre-onboarding screens presenting four promises Crust Saving makes to the customer",
+              caption:
+                "Savings opens with four promises, each with how it will be delivered",
+              width: 1210,
+              height: 500,
+            },
+            {
+              src: "/media/crust/goalsaver.jpg",
+              alt: "GoalSaver screens showing goal preferences and a recommended monthly saving plan",
+              caption:
+                "GoalSaver turns a target amount and timeline into a recommended plan",
+              width: 1260,
+              height: 510,
+            },
+          ],
+        },
+        {
+          heading: "From wireframes to a style system",
+          body: [
+            "Every flow was settled as a wireframe before it had a colour: onboarding, sign-in, the dashboard, transfers, buying data, and receipts. Layout and navigation were argued out at the stage where changing them was cheap.",
+            "The visual layer followed as a modular style system: five saturated colours, Inter for type, spacing in multiples of 4px, and copy written in a clear, direct, active voice that leaves no room for ambiguity.",
+            "The look was a deliberate break from Crust's existing brand. The bet was that customers would judge the product on how well it worked and felt, not on how closely it resembled the parent brand. It paid off.",
+          ],
+          images: [
+            {
+              src: "/media/crust/wireframes.jpg",
+              alt: "Wireframes of the Spend dashboard and the transfer flow",
+              caption: "Wireframes for the Spend dashboard and a transfer",
+              width: 1060,
+              height: 212,
+            },
+            {
+              src: "/media/crust/style-system.jpg",
+              alt: "Type scale, spacing rules, and form components from the Crust Personal style system",
+              caption: "Type scale, spacing, and form components",
+              width: 1210,
+              height: 500,
+            },
+            {
+              src: "/media/crust/screens.jpg",
+              alt: "Final Crust Personal screens including the dashboard, airtime purchase, and live verification",
+              caption:
+                "Final screens: dashboard, bill payments, airtime, and live verification",
+              width: 1400,
+              height: 470,
+            },
+          ],
+        },
+        {
+          heading: "Engineering a bank in an app",
+          body: [
+            "A fintech product is judged on things its users never see. The screens are the smaller part of the work. The larger part is making sure money and identity are handled correctly every single time.",
+          ],
+          list: [
+            "Money has to end in a known state. A transfer or bill payment that times out on a weak connection cannot be left in doubt. It has to resolve to a clear success or failure the customer can see, with a receipt to prove it.",
+            "Identity comes in tiers. An account opens with basic details and unlocks more as the customer adds documents, up to the live verification check the regulator requires. Each tier changes what the app will let you do.",
+            "Savings run on rules, not reminders. FlexSave sets aside a percentage of a credit moments after it arrives, GoalSaver works a target back into a schedule, and fixed deposits stay locked until maturity.",
+            "Security cannot slow people down. Biometrics handle login and transaction approval, with a passcode and a transaction PIN behind them.",
+            "It has to work on the phones people own. Most customers were on low-end Android devices and unreliable networks, so the app had to stay responsive there, not just on a flagship phone.",
+          ],
+          closing: [
+            "One React Native codebase served both iOS and Android, so every one of these guarantees was built once and shipped to both stores together.",
+          ],
+        },
+      ],
+    },
     featured: true,
   },
   {

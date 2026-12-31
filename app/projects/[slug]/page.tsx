@@ -243,6 +243,62 @@ export default function ProjectPage({
           ))}
         </div>
 
+        {project.caseStudy && (
+          <section className="article mt-12 border-t border-border pt-8">
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+              {project.caseStudy.label}
+            </div>
+            {project.caseStudy.sections.map((section) => (
+              <div key={section.heading}>
+                <h2>{section.heading}</h2>
+                {section.body.map((para, i) => (
+                  <p key={i}>
+                    {parseDescriptionLinks(para).map((part, j) =>
+                      typeof part === "string" ? (
+                        part
+                      ) : (
+                        <a
+                          key={j}
+                          href={part.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {part.text}
+                        </a>
+                      )
+                    )}
+                  </p>
+                ))}
+                {section.list && (
+                  <ul>
+                    {section.list.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+                {section.closing?.map((para, i) => (
+                  <p key={`closing-${i}`}>{para}</p>
+                ))}
+                {section.images?.map((image) => (
+                  <figure key={image.src}>
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      width={image.width}
+                      height={image.height}
+                      sizes="(min-width: 768px) 720px, 100vw"
+                      className="h-auto w-full rounded-lg border border-border"
+                    />
+                    <figcaption className="mt-2.5 font-mono text-[12px] text-faint">
+                      {image.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </section>
+        )}
+
         <div className="mt-12 border-t border-border pt-8">
           <dl className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
             <div>

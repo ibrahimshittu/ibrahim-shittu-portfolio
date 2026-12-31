@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/blog-utils";
 import { StructuredData } from "@/components/StructuredData";
 import {
   generateVideoObjectSchema,
+  absoluteMediaUrl,
   parseCloudinaryVideoUrl,
   extractYouTubeVideoId,
   getYouTubeThumbnail,
@@ -163,13 +164,14 @@ export default function ProjectPage({
         };
         videoSchemas.push(generateVideoObjectSchema(videoMetadata, pageUrl));
       } else if (media.url.match(/\.(mp4|webm|ogg|mov)$/i)) {
-        const { title: videoTitle } = parseCloudinaryVideoUrl(media.url);
+        const videoUrl = absoluteMediaUrl(media.url);
+        const { title: videoTitle } = parseCloudinaryVideoUrl(videoUrl);
         const videoMetadata: VideoMetadata = {
           title: videoTitle || `${project.title} - Gallery Video ${index + 1}`,
           description: media.caption || `Gallery video for ${project.title}`,
-          thumbnailUrl: media.url.replace(/\.(mp4|webm|ogg|mov)$/i, ".jpg"),
+          thumbnailUrl: videoUrl.replace(/\.(mp4|webm|ogg|mov)$/i, ".jpg"),
           uploadDate: project.date,
-          contentUrl: media.url,
+          contentUrl: videoUrl,
         };
         videoSchemas.push(generateVideoObjectSchema(videoMetadata, pageUrl));
       }
@@ -304,6 +306,7 @@ export default function ProjectPage({
                     ) : isVideo ? (
                       <video
                         src={media.url}
+                        poster={media.poster}
                         controls
                         preload="metadata"
                         className="w-full rounded-lg border border-border"

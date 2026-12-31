@@ -11,6 +11,11 @@ export interface VideoMetadata {
   videoId?: string; // For YouTube videos
 }
 
+// Media hosted in /public is referenced by path; crawlers need the full URL.
+export function absoluteMediaUrl(url: string): string {
+  return url.startsWith("/") ? `${siteConfig.url}${url}` : url;
+}
+
 export function generateVideoObjectSchema(
   video: VideoMetadata,
   pageUrl: string

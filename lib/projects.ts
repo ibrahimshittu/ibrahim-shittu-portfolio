@@ -8,6 +8,7 @@ export type ProjectStatus =
 export interface ProjectMedia {
   url: string;
   caption: string;
+  poster?: string;
 }
 
 export interface Project {
@@ -106,6 +107,14 @@ The system ships where the work already happens: a Word add-in and Outlook plugi
     impact:
       "Live with paying customers across Nasdaq, HKEX, ASX, and LSE filers; lean teams file with Fortune-500-grade rigor in a fraction of the time.",
     link: "https://finiti.legal",
+    gallery: [
+      {
+        url: "/media/finiti-demo.mp4",
+        poster: "/media/finiti-demo.jpg",
+        caption:
+          "Product demo: research, verification, form checks, markup, and export",
+      },
+    ],
     featured: true,
   },
   {

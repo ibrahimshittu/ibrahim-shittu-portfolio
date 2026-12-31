@@ -5,7 +5,7 @@ import {
   extractYouTubeVideos,
   generateBlogVideoMetadata,
 } from "@/lib/blog-utils";
-import { parseCloudinaryVideoUrl } from "@/lib/video-seo";
+import { absoluteMediaUrl, parseCloudinaryVideoUrl } from "@/lib/video-seo";
 
 interface VideoEntry {
   loc: string;
@@ -83,12 +83,13 @@ export async function GET() {
       project.gallery.forEach((media, index) => {
         const isVideo = media.url.match(/\.(mp4|webm|ogg|mov)$/i);
         if (isVideo) {
-          const { title: videoTitle } = parseCloudinaryVideoUrl(media.url);
+          const videoUrl = absoluteMediaUrl(media.url);
+          const { title: videoTitle } = parseCloudinaryVideoUrl(videoUrl);
 
           videoEntries.push({
             loc: pageUrl,
             video: {
-              thumbnail_loc: media.url.replace(
+              thumbnail_loc: videoUrl.replace(
                 /\.(mp4|webm|ogg|mov)$/i,
                 ".jpg"
               ),
@@ -96,7 +97,7 @@ export async function GET() {
                 videoTitle || `${project.title} - Gallery Video ${index + 1}`,
               description:
                 media.caption || `Gallery video for ${project.title}`,
-              content_loc: media.url,
+              content_loc: videoUrl,
               publication_date: project.date,
               family_friendly: "yes",
               tag: project.technologies,
